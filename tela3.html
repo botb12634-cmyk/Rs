@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SALA VIP - Aviator Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background:#000;
+  color:#e2e8f0;
+  min-height:100vh;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(59,130,246,0.04) 0%, transparent 35%),
+    radial-gradient(circle at 85% 30%, rgba(139,92,246,0.03) 0%, transparent 40%);
+  background-attachment:fixed;
+  font-size: 14px;
+}
+.top-bar-fixed {
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:1000;
+  background:rgba(0,0,0,0.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #1f2937;
+  padding:8px 12px;
+  box-shadow:0 4px 14px rgba(0,0,0,0.6);
+}
+.top-bar-content {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  max-width:1200px;
+  margin:0 auto;
+}
+.header { display:flex; align-items:center; gap:10px; }
+.avatar {
+  width:36px; height:36px;
+  background:linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; font-weight:700; color:white;
+  box-shadow:0 0 12px rgba(59,130,246,0.35);
+}
+.title {
+  font-size:17px; font-weight:700;
+  background:linear-gradient(to right, #60a5fa, #c084fc);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.online {
+  font-size:12px; font-weight:600; color:#34d399;
+  background:rgba(52,211,153,0.14);
+  padding:3px 8px; border-radius:999px;
+  border:1px solid rgba(52,211,153,0.25);
+}
+.main-scroll-area {
+  margin-top:58px;
+  padding:12px 10px 100px;
+  min-height:calc(100vh - 58px);
+  overflow-y:auto;
+  position:relative;
+}
+
+/* NOTIFICAÇÃO MODERNA E TRANSPARENTE (glassmorphism) */
+.notification {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(30, 30, 46, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  color: #f1f5f9;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 18px 32px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: notifyInOut 10s forwards;
+  pointer-events: auto;
+  min-width: 340px;
+  max-width: 92%;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+.notification:hover {
+  transform: translateX(-50%) scale(1.02);
+}
+.notification::before { 
+  content: "🔔"; 
+  font-size: 26px; 
+  margin-bottom: 4px;
+}
+.notification-content {
+  max-width: 100%;
+}
+.notification-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(220,38,38,0.9), rgba(185,28,28,0.9));
+  backdrop-filter: blur(8px);
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(220,38,38,0.4);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.notification-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(220,38,38,0.6);
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+.notification-btn::after {
+  content: "→";
+  font-size: 18px;
+}
+@keyframes notifyInOut {
+  0%   { opacity: 0; transform: translate(-50%, -50px) scale(0.92); }
+  8%   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  92%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -40px) scale(0.95); }
+}
+
+/* ESTILOS DE SINAIS */
+.alert, .card, .waiting, .result-message {
+  border-radius:12px;
+  margin-bottom:16px;
+  animation:glow-red 2.2s infinite ease-in-out;
+  box-shadow:0 0 10px rgba(220,38,38,0.45), inset 0 0 6px rgba(220,38,38,0.12);
+}
+@keyframes glow-red {
+  0%,100% { box-shadow:0 0 10px rgba(220,38,38,0.45), inset 0 0 6px rgba(220,38,38,0.12); }
+  50%     { box-shadow:0 0 20px rgba(220,38,38,0.85), inset 0 0 10px rgba(220,38,38,0.22); }
+}
+.alert { background:rgba(234,179,8,0.08); color:#fde047; padding:10px 14px; font-weight:600; font-size:13.5px; text-align:center; margin:14px 0; }
+.card, .result-message { background:#0f0f0f; padding:18px 16px; border:1px solid #1f2937; box-shadow:0 6px 18px rgba(0,0,0,0.5); }
+.result-message { border: 1.5px solid #dc2626; background: rgba(220, 38, 38, 0.06); }
+.card-title { font-size:16px; font-weight:700; color:#60a5fa; text-align:center; margin-bottom:16px; text-transform:uppercase; }
+.analyzing { color:#fbbf24; font-size:13.5px; font-weight:600; text-align:center; margin:14px 0; animation:pulseText 2.8s infinite; }
+@keyframes pulseText { 0%,100%{opacity:0.92;} 50%{opacity:0.62;} }
+.signal-row { display:flex; align-items:center; gap:10px; margin:12px 0; font-size:14px; }
+.label { min-width:100px; color:#94a3b8; font-weight:500; }
+.value-green { color:#4ade80; font-weight:700; font-size:15px; }
+.value-red   { color:#f87171; font-weight:700; font-size:15px; }
+.protection { color:#f87171; font-weight:700; font-size:15px; margin-left: 6px; }
+.icon { font-size:18px; color:#64748b; min-width:22px; text-align:center; }
+.note { color:#64748b; font-size:12px; text-align:center; margin-top:16px; font-style:italic; }
+.waiting { color:#fb923c; font-size:13.5px; font-weight:600; text-align:center; padding:12px; background:rgba(251,146,60,0.06); border:1px solid rgba(251,146,60,0.2); margin:16px 0; }
+
+/* ESTILOS PARA IMAGENS DE RESULTADO */
+.result-image-container {
+  text-align: center;
+  margin: 12px 0 16px;
+}
+.result-image {
+  max-width: 90%;
+  max-height: 180px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+  filter: drop-shadow(0 6px 16px rgba(0,0,0,0.7));
+}
+.result-green .result-image {
+  filter: drop-shadow(0 0 20px rgba(74,222,128,0.8)) brightness(1.1);
+}
+.result-red .result-image {
+  filter: drop-shadow(0 0 20px rgba(248,113,113,0.8)) brightness(1.05);
+}
+
+/* Estilo para imagem no topo do sinal */
+.signal-header-image {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+  margin-bottom: 16px;
+  filter: brightness(0.9) contrast(1.1);
+  box-shadow: 0 4px 15px rgba(96, 165, 250, 0.3);
+  display: block;
+}
+
+/* CORES MULTIPLICADOR */
+.mult-azul { color:#3ab8ff; text-shadow:0 0 8px rgba(58,184,255,0.6); font-weight:800; }
+.mult-roxo { color:#9b6cff; text-shadow:0 0 8px rgba(155,108,255,0.6); font-weight:800; }
+.mult-rosa { color:#ff5fa2; text-shadow:0 0 10px rgba(255,95,162,0.65); font-weight:800; }
+</style>
+</head>
+<body>
+
+<div class="top-bar-fixed">
+  <div class="top-bar-content">
+    <div class="header">
+      <div class="avatar">VIP</div>
+      <div class="title">SALA VIP</div>
+    </div>
+    <div class="online" id="onlineUsers">1.200 users online</div>
+  </div>
+</div>
+
+<div class="main-scroll-area" id="chatArea"></div>
+
+<script type="module">
+  // Config Firebase
+  const firebaseConfig = {
+    apiKey: "AIzaSyBzu5LeIDGRRznz11pDdB4oaRVPeOAR-mQ",
+    authDomain: "coringa-1d72f.firebaseapp.com",
+    databaseURL: "https://coringa-1d72f-default-rtdb.firebaseio.com",
+    projectId: "coringa-1d72f",
+    storageBucket: "coringa-1d72f.firebasestorage.app",
+    messagingSenderId: "209988043140",
+    appId: "1:209988043140:web:????????????????" 
+  };
+
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  const chatArea = document.getElementById('chatArea');
+
+  // Usuários online (500-2000, simulação realista)
+  let users = 1200 + Math.floor(Math.random() * 200 - 100);
+  const onlineEl = document.getElementById('onlineUsers');
+  function updateOnline() {
+    const change = Math.random() < 0.6 ? Math.floor(Math.random() * 26) + 5 : -(Math.floor(Math.random() * 16) + 5);
+    users += change;
+    users = Math.max(500, Math.min(2000, users));
+    onlineEl.textContent = users.toLocaleString('pt-BR') + ' users online';
+  }
+  updateOnline();
+  setInterval(updateOnline, 3000 + Math.random() * 9000);
+
+  // Notificações Kital com URLs alternadas
+  const kitalNotifications = [
+    { text: "🔔 ALERTA<br>Kital já criou a sua conta?<br>Se ainda não, cria agora e começa a ganhar.<br>🎁 Bônus garantido no primeiro depósito de 100MT." },
+    { text: "🚨 ATENÇÃO<br>Ainda não tens conta Kital?<br>Cria agora, faz um depósito de 100MT<br>e recebe bônus automático 💰" },
+    { text: "📢 AVISO<br>Conta antiga pode limitar resultados.<br>Cria uma conta nova Kital hoje mesmo<br>e garante o bônus no depósito de 100MT." }
+  ];
+
+  const registrationUrls = [
+    "https://tracking.olabet.co.mz/C.ashx?btag=a_162b_7c_&affid=161&siteid=162&adid=7&c=",
+    "https://media1.placard.co.mz/redirect.aspx?pid=3338&bid=1514"
+  ];
+
+  function showKitalNotification(msg) {
+    const randomUrl = registrationUrls[Math.floor(Math.random() * registrationUrls.length)];
+    const div = document.createElement('div');
+    div.className = 'notification';
+    div.innerHTML = `
+      <div class="notification-content">${msg}</div>
+      <a href="${randomUrl}" target="_blank" class="notification-btn">
+        Registrar-se agora
+      </a>
+    `;
+    document.body.appendChild(div);
+    setTimeout(() => div.remove(), 10000);
+  }
+
+  function showRandomKital() {
+    const randomMsg = kitalNotifications[Math.floor(Math.random() * kitalNotifications.length)].text;
+    showKitalNotification(randomMsg);
+  }
+
+  function startKitalNotifications() {
+    function scheduleNext() {
+      const delay = Math.floor(Math.random() * 30000) + 30000;
+      setTimeout(() => { showRandomKital(); scheduleNext(); }, delay);
+    }
+    scheduleNext();
+  }
+  startKitalNotifications();
+
+  function showNotification(msg = '🔔 NOVO SINAL DISPONÍVEL') {
+    const div = document.createElement('div');
+    div.className = 'notification';
+    div.innerHTML = `<div class="notification-content">${msg}</div>`;
+    document.body.appendChild(div);
+    setTimeout(() => div.remove(), 10000);
+  }
+
+  function getMultClass(v) {
+    const n = parseFloat(v);
+    if (n < 2) return 'mult-azul';
+    if (n < 10) return 'mult-roxo';
+    return 'mult-rosa';
+  }
+
+  function createSignalCard(data) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <img src="aviator1.png" alt="Aviator Signal" class="signal-header-image">
+      <div class="card-title">SALA DE SINAIS Coringa bot</div>
+      <div class="analyzing" style="color:#4ade80;">ENTRADA CONFIRMADA – ENTRE AGORA!</div>
+      <div class="signal-row"><span class="icon">→</span><span class="label">ENTRAR APÓS:</span><span class="${getMultClass(data.enterAfter)}">${data.enterAfter}x</span></div>
+      <div class="signal-row"><span class="icon">●</span><span class="label">SAIR EM:</span><span class="${getMultClass(data.cashOut)}">${data.cashOut}x</span></div>
+      <div class="signal-row"><span class="icon">🛡️</span><span class="label">Proteção:</span><span class="protection">1.34x</span></div>
+      <div class="signal-row"><span class="icon">⌛</span><span>Aguarde a confirmação do sinal antes de agir.</span></div>
+      <div class="signal-row"><span class="icon">📈</span><span>Observe o comportamento da vela e maximize ganhos com cautela.</span></div>
+      <div class="signal-row"><span class="icon">💡</span><span>Dica: Mantenha disciplina e siga a estratégia do algoritmo.</span></div>
+      <div class="note">Não arrisque mais de 5% do saldo por entrada.</div>
+    `;
+    chatArea.appendChild(card);
+  }
+
+  function createResult(data) {
+    const win = data.success === true;
+    
+    const div = document.createElement('div');
+    div.className = 'result-message ' + (win ? 'result-green' : 'result-red');
+    
+    div.innerHTML = `
+      <div class="result-image-container">
+        <img 
+          src="${win ? 'green.png' : 'red.png'}" 
+          alt="${win ? 'Green - Vitória' : 'Red - Derrota'}" 
+          class="result-image"
+        >
+      </div>
+    `;
+    
+    chatArea.appendChild(div);
+  }
+
+  function showAnalyzing() {
+    const div = document.createElement('div');
+    div.className = 'alert';
+    div.textContent = 'ANALISANDO UMA POSSÍVEL ENTRADA';
+    chatArea.appendChild(div);
+  }
+
+  function addWaiting() {
+    const div = document.createElement('div');
+    div.className = 'waiting';
+    div.textContent = 'AGUARDANDO PRÓXIMA ANÁLISE...';
+    chatArea.appendChild(div);
+    setTimeout(() => { if (div.parentNode) div.remove(); }, 18000);
+  }
+
+  const signalRef = ref(db, 'aviator/signal');
+  onValue(signalRef, (snap) => {
+    const data = snap.val();
+    if (!data) return;
+
+    if (data.type === 'signal') {
+      showNotification('🔔 NOVO SINAL DISPONÍVEL');
+      createSignalCard(data);
+    } 
+    else if (data.type === 'analyzing') {
+      showAnalyzing();
+      addWaiting();
+    } 
+    else if (data.type === 'result_win' || data.type === 'result_loss') {
+      createResult({ ...data, success: data.type === 'result_win' });
+    } 
+    else if (data.type === 'notification') {
+      showNotification(data.text || '🔔 NOVO SINAL DISPONÍVEL');
+    } 
+    else if (data.type === 'stop') {
+      const stopMsg = document.createElement('div');
+      stopMsg.className = 'note';
+      stopMsg.style.textAlign = 'center';
+      stopMsg.style.padding = '20px 0';
+      stopMsg.innerHTML = data.message || 'Modo automático desligado.<br>Aguardando novos comandos...';
+      chatArea.appendChild(stopMsg);
+    }
+
+    chatArea.scrollTop = chatArea.scrollHeight;
+  });
+</script>
+</body>
+</html>

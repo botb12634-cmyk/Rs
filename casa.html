@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Começa a Ganhar Hoje!</title>
+
+  <style>
+    /* Todo o CSS permanece 100% igual ao original */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(160deg, #0f001a 0%, #1a0000 40%, #14000a 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      z-index: 2;
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #ffd700, #ff4500, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(255,215,0,0.6), 0 0 60px rgba(255,69,0,0.4);
+      letter-spacing: 1.5px;
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 20px rgba(255,215,0,0.5); }
+      to { text-shadow: 0 0 40px rgba(255,69,0,0.7); }
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
+      color: #ffdd00;
+      margin-bottom: 40px;
+      font-weight: 600;
+      text-shadow: 0 0 15px rgba(255,221,0,0.5);
+    }
+
+    .image-container {
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 50px;
+      position: relative;
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 40px rgba(255,69,0,0.7)) brightness(1.1);
+      animation: pulse 4s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      height: 74px;
+      background: linear-gradient(145deg, #0f3a1f, #0a2212);
+      border: 3px solid #c8102e;
+      border-radius: 18px;
+      color: #ffffff;
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.7), 0 0 25px rgba(200,16,46,0.3);
+      transition: all 0.4s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 50px rgba(200,16,46,0.6);
+      background: linear-gradient(145deg, #124923, #0c2b18);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .btn:hover::before { left: 100%; }
+
+    /* Botão CURSO – super chamativo */
+    .course-btn-main {
+      height: 85px;
+      background: linear-gradient(145deg, #ff4500, #ffd700, #ff4500);
+      border: 4px solid #ffd700;
+      border-radius: 22px;
+      color: #000000;
+      font-size: 1.7rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(255,69,0,0.6), 0 0 30px rgba(255,215,0,0.5);
+      animation: pulseBtn 2s infinite;
+      margin-top: 10px;
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); box-shadow: 0 15px 40px rgba(255,69,0,0.6); }
+      50% { transform: scale(1.05); box-shadow: 0 20px 60px rgba(255,69,0,0.9); }
+    }
+
+    .course-btn-main:hover {
+      transform: translateY(-10px) scale(1.08);
+      box-shadow: 0 30px 80px rgba(255,69,0,1), 0 0 60px rgba(255,215,0,0.8);
+    }
+
+    .course-btn-main::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -150%;
+      width: 200%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.8s ease;
+    }
+
+    .course-btn-main:hover::before { left: 150%; }
+
+    /* Modal (mantido igual) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 10px;
+    }
+
+    .dialog {
+      width: 100%;
+      max-width: 320px;
+      background: linear-gradient(145deg, #0f0f1f, #000814);
+      border: 2px solid #c8102e;
+      border-radius: 14px;
+      padding: 14px 12px;
+      position: relative;
+      box-shadow: 0 0 40px rgba(200,16,46,0.4);
+      overflow-y: auto;
+      max-height: 80vh;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      background: rgba(200,16,46,0.9);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .close-btn:hover {
+      background: #c8102e;
+      transform: rotate(90deg) scale(1.1);
+    }
+
+    .dialog h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      text-align: center;
+      color: #ffdd00;
+      text-shadow: 0 0 10px rgba(255,221,0,0.6);
+    }
+
+    .dialog p {
+      font-size: 13.5px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      color: #e8e8e8;
+    }
+
+    .dialog .highlight { color: #ff4d4d; font-weight: bold; }
+    .dialog .success   { color: #00ff9d; font-weight: bold; }
+    .dialog .warning   { color: #ffdd00; font-weight: bold; }
+    .dialog .emoji-big { font-size: 18px; margin: 0 2px; }
+
+    .dialog-buttons {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dialog-btn {
+      height: 50px;
+      background: linear-gradient(145deg, #0f3a1f, #0a2212);
+      border: 2px solid #c8102e;
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    .dialog-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px rgba(200,16,46,0.6);
+      background: linear-gradient(145deg, #124923, #0c2b18);
+    }
+
+    .dialog-btn.course-dialog {
+      background: linear-gradient(145deg, #ff4500, #ffd700);
+      color: #000;
+      border: 2px solid #000;
+      font-size: 18px;
+    }
+
+    @media (max-width: 360px) {
+      h1 { font-size: 2rem; }
+      .subtitle { font-size: 1.1rem; }
+      .image-container { width: 200px; height: 200px; }
+      .btn { height: 68px; font-size: 1.4rem; }
+      .course-btn-main { height: 78px; font-size: 1.5rem; }
+      .dialog { max-width: 300px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Multiplica o Teu Dinheiro AGORA no Aviator! 🔥</h1>
+    
+    <p class="subtitle">Estratégias secretas para ganhar de 500MT até +5.000MT por dia! 💰</p>
+
+    <div class="image-container">
+      <img src="aviator.png" alt="Aviator">
+    </div>
+
+    <div class="buttons">
+      <a href="tela3.html" class="btn" target="_blank">Placard</a>
+      <a href="tela3.html" class="btn" target="_blank">Olabet</a>
+      <a href="curso.html" class="course-btn-main">CURSO GRÁTIS – MULTIPLICA AGORA! 🚀</a>
+    </div>
+  </div>
+
+  <!-- Modal inicial (exatamente igual ao original) -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="dialog">
+      <button class="close-btn" onclick="this.parentElement.parentElement.style.display='none'">×</button>
+
+      <h2>Quer começar a ganhar? 💰</h2>
+
+      <p>Quer começar a ganhar de <span class="highlight">500MT até 3, 5 ou até 10.000MT?</span> 💰</p>
+      <p>Tudo o que precisas fazer é simples.</p>
+      <p><span class="emoji-big">👉</span> Cria uma <strong>nova conta</strong> clicando nos botões abaixo.</p>
+      <p>Se já tiveres uma conta antiga, recomendamos criar uma nova, para que os resultados sejam mais compatíveis contigo.</p>
+      <p class="warning">⚠️ Não nos responsabilizamos por pequenas perdas em contas antigas, pois contas já usadas podem interferir no desempenho do bot, impedindo que ele funcione a 100% de forma favorável.</p>
+      <p>Para evitares perdas desnecessárias, segue corretamente as instruções:</p>
+      <p><span class="success">✔️</span> Cria uma nova conta<br>
+         <span class="success">✔️</span> Faz o teu primeiro depósito<br>
+         <span class="success">✔️</span> Recebe os teus bônus<br>
+         <span class="success">✔️</span> Começa a usar normalmente</p>
+      <p class="warning">🚨 Não prometemos riquezas nem milagres.</p>
+      <p>O que oferecemos é uma renda extra, um dinheiro adicional para te ajudar no dia a dia.</p>
+      <p><strong>Junta-te agora à nossa família e começa hoje mesmo! 🚀</strong></p>
+
+      <div class="dialog-buttons">
+        <a href="https://media1.placard.co.mz/redirect.aspx?pid=3338&bid=1514" class="dialog-btn">Registrar-se em Placard</a>
+        <a href="https://tracking.olabet.co.mz/C.ashx?btag=a_162b_7c_&affid=161&siteid=162&adid=7&c=" class="dialog-btn">Registrar-se em Olabet</a>
+        <a href="curso.html" class="dialog-btn course-dialog">Curso de Aviator – Grátis!</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
+</body>
+</html>
